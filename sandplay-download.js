@@ -13,7 +13,7 @@ function sandplayDownloadPage(s) {
  const slot=AssemblySandplay.slot(s.time);
  return '<div class="related-downloads" aria-label="相關下載">'+RELATED_DOWNLOADS.map(({kind,title,format})=>{
   const ids=sandplayDownloadIds(kind),ready=sandplayLastDownloads.get(sandplayDownloadKey(s.name,kind)),isRehearsal=['rehearsal','review'].includes(kind);
-  const description=kind==='formal'?`${s.name}地區的${slot.label}沙推表，依已儲存的人員安排自動套入。`:kind==='rehearsal'?'依本地區彩排時間、場地及各組負責人，產生獨立的彩排沙推表。':kind==='program'?'依本地區正式總會場次，帶入程序時間及擔當者。':'帶入本地區彩排資料與程序擔當者，保留計時及建議空格供現場填寫。';
+  const description=kind==='formal'?`${s.name}地區的${slot.label}沙推表，依已儲存的人員安排自動套入。`:kind==='rehearsal'?'依本地區彩排時間、場地及各組負責人，產生獨立的彩排沙推表。':kind==='program'?'依本地區正式總會場次，帶入程序時間及擔當者。下載前須勾選同意，將 PDF 傳送給區男子部企劃長。':'帶入本地區彩排資料與程序擔當者，保留計時及建議空格供現場填寫。';
   return `<section class="panel sandplay-download" aria-labelledby="${kind}-download-heading"><h2 id="${kind}-download-heading">${title}下載</h2><p class="sandplay-description">${esc(description)}</p><dl class="sandplay-facts"><div><dt>${isRehearsal?'彩排':'正式總會'}</dt><dd>${esc(dateLabel(isRehearsal?s.rehearsal:s.date))} ${esc(isRehearsal?s.rehearsalTime:s.time)} · ${esc(isRehearsal?s.venue:'文化會堂')}</dd></div><div><dt>下載格式</dt><dd>${format}</dd></div></dl><button type="button" class="btn sandplay-download-button" id="${ids.button}" data-document-kind="${kind}" ${cloudEnabled()&&!cloudConnected?'disabled':''}>${tabIcon('M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5')}<span>下載${esc(s.name)}地區${title}</span></button><p id="${ids.status}" class="saved-note download-status" role="status" aria-live="polite">${cloudEnabled()&&!cloudConnected?'正在連接共用資料，連接完成後即可下載。':ready?'PDF 已產生，可使用下方連結下載。':'點選後會重新讀取已儲存資料，再產生 PDF。'}</p><div id="${ids.file}" class="sandplay-file">${sandplayFileLink(ready)}</div><div class="sandplay-notes"><p>${kind==='formal'?'表頭帶入各工作組負責人，程序內文帶入對應擔當者。':kind==='rehearsal'?'時間由網站彩排時段起點（集合準備）依範本分鐘數推算。':kind==='review'?'計時與建議留白，請於彩排現場記錄。':'依正式開始時間推算各程序，歡迎進場安排於正式開始前 30 分鐘。'}未確認的人員顯示「待確認」，幸福1+1 人選暫不帶入。</p><p>${kind==='formal'?'使用 A3 紙張、雙面短邊翻頁；PDF 已設定對應列印偏好，實際套用依印表機支援。':'已預排紙張尺寸與分頁，直接下載本地區的獨立檔案。'}</p></div></section>`;
  }).join('')+'</div>';
 }
@@ -39,6 +39,17 @@ async function sandplayAssets() {
   })().catch(error=>{sandplayAssetsPromise=null;throw error});
   return sandplayAssetsPromise;
 }
+const PROGRAM_PLANNER_EMAIL='dyps10609@gmail.com';
+const programMailPending=new Map();
+function confirmProgramDelivery(name){return new Promise(resolve=>{
+ const dialog=document.createElement('dialog');dialog.className='submission-review';dialog.setAttribute('aria-labelledby','program-delivery-heading');
+ dialog.innerHTML=`<div class="review-heading"><h2 id="program-delivery-heading">下載並傳送正式程序表</h2><p>${esc(name)}地區</p></div><div class="review-content"><p>正式程序表 PDF 將同時傳送給區男子部企劃長。</p><p>收件信箱：${PROGRAM_PLANNER_EMAIL}</p><label class="program-delivery-check"><input type="checkbox" id="program-delivery-consent"><span>將資料傳送給區男子部企劃長</span></label><p id="program-delivery-warning" role="alert" hidden>請先勾選「將資料傳送給區男子部企劃長」，才能傳送並下載。</p></div><div class="review-footer"><div class="actions"><button type="button" class="btn" data-program-cancel autofocus>取消</button><button type="button" class="btn primary" data-program-confirm>確認傳送並下載</button></div></div>`;
+ const finish=value=>{dialog.close();dialog.remove();resolve(value)};
+ dialog.querySelector('[data-program-cancel]').onclick=()=>finish(false);dialog.oncancel=e=>{e.preventDefault();finish(false)};
+ dialog.querySelector('[data-program-confirm]').onclick=()=>{const check=dialog.querySelector('#program-delivery-consent');if(!check.checked){dialog.querySelector('#program-delivery-warning').hidden=false;check.setAttribute('aria-invalid','true');check.setAttribute('aria-describedby','program-delivery-warning');check.focus();return}finish(true)};
+ document.body.append(dialog);dialog.showModal();
+})}
+function programPdfBase64(bytes){let binary='';for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.slice(i,i+16384));return btoa(binary)}
 function bindSandplayDownload() {
  const buttons=Array.from(document.querySelectorAll('[data-document-kind]'));
  buttons.forEach(button=>button.onclick=async()=>{
@@ -46,9 +57,10 @@ function bindSandplayDownload() {
   const kind=button.dataset.documentKind,definition=RELATED_DOWNLOADS.find(v=>v.kind===kind);if(!definition)return;
   const name=selected,key=sandplayDownloadKey(name,kind),schedule=SCHEDULE.find(s=>s.name===name),ids=sandplayDownloadIds(kind),status=$('#'+ids.status),label=button.querySelector('span');
   sandplayExportBusy=true;buttons.forEach(b=>b.disabled=true);button.setAttribute('aria-busy','true');label.textContent='正在產生 PDF…';
+  try {
+   if(kind==='program'&&!(await confirmProgramDelivery(name)))return;
   const previous=sandplayLastDownloads.get(key);if(previous)URL.revokeObjectURL(previous.url);sandplayLastDownloads.delete(key);const fileArea=$('#'+ids.file);if(fileArea)fileArea.innerHTML='';
   status.textContent='正在讀取已儲存的人員資料與範本…';
-  try {
    const assetsPromise=sandplayAssets();assetsPromise.catch(()=>{});
    let raw=data(name),directory=cloudDirectory,duty=cloudDuty,womenDuty=cloudWomenDuty;
    if(cloudEnabled()){
@@ -61,13 +73,21 @@ function bindSandplayDownload() {
    }
    const latest=latestWeeklyMeeting(raw),current=overviewCurrentData(raw,latest),model=AssemblySandplay.model(schedule,current,latest,directory,duty,womenDuty,new Date().toISOString()),assets=await assetsPromise;
    status.textContent='正在排版'+definition.title+'，請稍候…';
-   const result=kind==='formal'?await AssemblySandplay.createPdf(model,assets.grids,assets.fontBytes,window.PDFLib,window.fontkit):await AssemblyRelated.createPdf(kind,model,assets.relatedGrids,assets.fontBytes,window.PDFLib,window.fontkit,current);
+   let result=kind==='formal'?await AssemblySandplay.createPdf(model,assets.grids,assets.fontBytes,window.PDFLib,window.fontkit):await AssemblyRelated.createPdf(kind,model,assets.relatedGrids,assets.fontBytes,window.PDFLib,window.fontkit,current);
+   if(kind==='program'){
+    if(!cloudEnabled())throw Error('尚未連接寄信服務，無法傳送正式程序表。');
+    let pending=programMailPending.get(key);if(!pending){pending={result,date:schedule.date,requestId:crypto.randomUUID()};programMailPending.set(key,pending)}else result=pending.result;
+    status.textContent='正在傳送正式程序表給區男子部企劃長，請稍候…';
+    const receipt=await cloudRequest('sendProgram',{district:name,date:pending.date,consent:true,requestId:pending.requestId,content:programPdfBase64(result.bytes)});
+    if(receipt.status!=='sent')throw Error(receipt.message||'寄送尚未確認，請保留畫面並聯絡管理幹部。');
+    programMailPending.delete(key);
+   }
    const url=URL.createObjectURL(new Blob([result.bytes],{type:'application/pdf'})),file={url,filename:result.filename};sandplayLastDownloads.set(key,file);
    if(selected===name&&$('#'+ids.file))$('#'+ids.file).innerHTML=sandplayFileLink(file);
    const link=document.createElement('a');link.href=url;link.download=result.filename;document.body.append(link);link.click();link.remove();
-   status.textContent=`${name}地區${definition.title} PDF 已產生。下載後請確認標示「待確認」的人員。`;
+   status.textContent=kind==='program'?`${name}地區正式程序表已傳送給區男子部企劃長（${PROGRAM_PLANNER_EMAIL}），並已提供下載。`:`${name}地區${definition.title} PDF 已產生。下載後請確認標示「待確認」的人員。`;
    toast(definition.title+' PDF 已產生');
-  }catch(error){status.textContent='下載未完成：'+error.message+' 請再按一次下載重試。';toast('無法下載，請查看該文件下方說明後重試。')}
+  }catch(error){status.textContent='下載未完成：'+error.message+(kind==='program'?' 若重試，系統會沿用同一份程序表並防止重複寄送。':' 請再按一次下載重試。');toast('無法下載，請查看該文件下方說明後重試。')}
   finally{sandplayExportBusy=false;buttons.forEach(b=>b.disabled=false);button.removeAttribute('aria-busy');label.textContent='下載'+name+'地區'+definition.title}
  });
 }

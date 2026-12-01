@@ -28,3 +28,5 @@
 各文件均重新讀取已儲存資料，依地區與文件類型保留直接下載連結。缺少唱導、彩排指導或頒獎前輩明確資料時顯示待確認，不從其他職務推定。
 
 驗證：`node tests/sandplay-pdf.cjs`、`node tests/related-pdf.cjs`、`node tests/sandplay-download.cjs`、`node tests/cloud-input-preservation.cjs`。
+
+正式程序表下載前會彈出確認視窗，必須勾選「將資料傳送給區男子部企劃長」。寄送 PDF 至固定信箱 dyps10609@gmail.com，收到寄送成功回覆才提供下載。取消或未勾選不寄送；重試沿用同一份 PDF 與識別碼，由私人服務防止重複寄送。其他三種文件維持原下載流程。
