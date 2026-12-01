@@ -39,11 +39,10 @@ async function sandplayAssets() {
   })().catch(error=>{sandplayAssetsPromise=null;throw error});
   return sandplayAssetsPromise;
 }
-const PROGRAM_PLANNER_EMAIL='dyps10609@gmail.com';
 const programMailPending=new Map();
 function confirmProgramDelivery(name){return new Promise(resolve=>{
  const dialog=document.createElement('dialog');dialog.className='submission-review';dialog.setAttribute('aria-labelledby','program-delivery-heading');
- dialog.innerHTML=`<div class="review-heading"><h2 id="program-delivery-heading">下載並傳送正式程序表</h2><p>${esc(name)}地區</p></div><div class="review-content"><p>正式程序表 PDF 將同時傳送給區男子部企劃長。</p><p>收件信箱：${PROGRAM_PLANNER_EMAIL}</p><label class="program-delivery-check"><input type="checkbox" id="program-delivery-consent"><span>將資料傳送給區男子部企劃長</span></label><p id="program-delivery-warning" role="alert" hidden>請先勾選「將資料傳送給區男子部企劃長」，才能傳送並下載。</p></div><div class="review-footer"><div class="actions"><button type="button" class="btn" data-program-cancel autofocus>取消</button><button type="button" class="btn primary" data-program-confirm>確認傳送並下載</button></div></div>`;
+ dialog.innerHTML=`<div class="review-heading"><h2 id="program-delivery-heading">下載並傳送正式程序表</h2><p>${esc(name)}地區</p></div><div class="review-content"><p>正式程序表 PDF 將同時傳送給區男子部企劃長。</p><label class="program-delivery-check"><input type="checkbox" id="program-delivery-consent"><span>將資料傳送給區男子部企劃長</span></label><p id="program-delivery-warning" role="alert" hidden>請先勾選「將資料傳送給區男子部企劃長」，才能傳送並下載。</p></div><div class="review-footer"><div class="actions"><button type="button" class="btn" data-program-cancel autofocus>取消</button><button type="button" class="btn primary" data-program-confirm>確認傳送並下載</button></div></div>`;
  const finish=value=>{dialog.close();dialog.remove();resolve(value)};
  dialog.querySelector('[data-program-cancel]').onclick=()=>finish(false);dialog.oncancel=e=>{e.preventDefault();finish(false)};
  dialog.querySelector('[data-program-confirm]').onclick=()=>{const check=dialog.querySelector('#program-delivery-consent');if(!check.checked){dialog.querySelector('#program-delivery-warning').hidden=false;check.setAttribute('aria-invalid','true');check.setAttribute('aria-describedby','program-delivery-warning');check.focus();return}finish(true)};
@@ -85,7 +84,7 @@ function bindSandplayDownload() {
    const url=URL.createObjectURL(new Blob([result.bytes],{type:'application/pdf'})),file={url,filename:result.filename};sandplayLastDownloads.set(key,file);
    if(selected===name&&$('#'+ids.file))$('#'+ids.file).innerHTML=sandplayFileLink(file);
    const link=document.createElement('a');link.href=url;link.download=result.filename;document.body.append(link);link.click();link.remove();
-   status.textContent=kind==='program'?`${name}地區正式程序表已傳送給區男子部企劃長（${PROGRAM_PLANNER_EMAIL}），並已提供下載。`:`${name}地區${definition.title} PDF 已產生。下載後請確認標示「待確認」的人員。`;
+   status.textContent=kind==='program'?`${name}地區正式程序表已傳送給區男子部企劃長，並已提供下載。`:`${name}地區${definition.title} PDF 已產生。下載後請確認標示「待確認」的人員。`;
    toast(definition.title+' PDF 已產生');
   }catch(error){status.textContent='下載未完成：'+error.message+(kind==='program'?' 若重試，系統會沿用同一份程序表並防止重複寄送。':' 請再按一次下載重試。');toast('無法下載，請查看該文件下方說明後重試。')}
   finally{sandplayExportBusy=false;buttons.forEach(b=>b.disabled=false);button.removeAttribute('aria-busy');label.textContent='下載'+name+'地區'+definition.title}
