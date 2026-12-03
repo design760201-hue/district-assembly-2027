@@ -15,7 +15,7 @@ function spec(kind,m,grid){
 }
 function extraPeople(current){const s=current?.staff||{};return {maleLead:person(s['地區男子部長']),chant:person(s['唱導人員']||s['唱導者']||s['唱導']),rehearsalGuidance:person(s['彩排總結幹部']||s['彩排指導幹部'])}}
 function cellText(kind,c,m,info,extra){
- const p=m.people,e=extra||extraPeople({}),r=c.row,col=c.col;
+ const p=m.people,e={...(extra||extraPeople({})),...(p.chant?{chant:p.chant}:{})},r=c.row,col=c.col;
  if(kind==='program'){
   const t=info.times[r-4];if(t){if(col===1)return r===4?'':String(r-4);if(col===4)return t.start;if(col===6)return t.end;if(col===7)return String(t.duration)+' 分';if(col===8)return ({4:p.computer,5:e.chant,6:p.host,7:p.future,8:p.welcome,9:'頒獎：'+p.awarder+'\n引導：'+p.gifts,10:p.sound,11:p.spotlight,12:p.happiness,13:p.guidance,14:e.chant,15:p.photo,16:p.farewell})[r]}
  }
@@ -28,11 +28,11 @@ function cellText(kind,c,m,info,extra){
   if(r===3){if(col===9)return '擔當者';if(col===10)return '音效：'+p.sound;if(col===11)return '創價班：'+p.soka;if(col===12)return '催場：'+p.cue}
   const t=info.times[r-4];
   if(t){if(col===2)return t.start;if(col===4)return t.end;if(col===5)return String(t.duration);if(col===9){
-    const roles={4:'各工作組負責人（見表頭）',5:e.chant,6:e.maleLead,7:'未來部：'+p.future+'\n禮物引導：'+p.gifts+'\n聚光燈：'+p.spotlight+'\n幸福1+1：待定稿\n歡迎詞：'+p.welcome,8:e.chant,9:p.host,10:p.future,11:p.welcome,12:'頒獎：'+p.awarder+'\n引導：'+p.gifts,13:p.sound,14:p.spotlight,15:p.happiness,16:e.rehearsalGuidance,17:e.chant,18:'攝影：'+p.photo+'\n地區男子部長：'+e.maleLead+'\n說明預計要喊的口號和手勢'};
+    const roles={4:'各工作組負責人（見表頭）',5:e.chant,6:e.maleLead,7:'未來部：'+p.future+'\n禮物引導：'+p.gifts+'\n聚光燈：'+p.spotlight+'\n'+p.happiness+'\n歡迎詞：'+p.welcome,8:e.chant,9:p.host,10:p.future,11:p.welcome,12:'頒獎：'+p.awarder+'\n引導：'+p.gifts,13:p.sound,14:p.spotlight,15:p.happiness,16:e.rehearsalGuidance,17:e.chant,18:'攝影：'+p.photo+'\n地區男子部長：'+e.maleLead+'\n說明預計要喊的口號和手勢'};
     if(r!==19)return roles[r]||'待確認';
   }}
   if(r===20){if(col===5)return String(info.total);if(col===11)return '電腦操作：'+p.computer;if(col===12)return '道搬：'+p.stage}
-  return c.text.replace(/地區男子部長/g,'地區男子部長（'+e.maleLead+'）').replace(/催致歡迎詞人員待命/g,'催致歡迎詞（'+p.welcome+'）待命').replace(/確認輕鬆時間擔任者就位/g,'確認地區聚光燈擔當（'+p.spotlight+'）就位').replace(/確認【幸福1\+1】體驗發表者就位/g,'確認【幸福1+1】體驗發表者（待定稿）就位').replace(/確認【總結前輩】發表者就位/g,'確認【總結前輩】（'+e.rehearsalGuidance+'）就位');
+  return c.text.replace(/地區男子部長/g,'地區男子部長（'+e.maleLead+'）').replace(/催致歡迎詞人員待命/g,'催致歡迎詞（'+p.welcome+'）待命').replace(/確認輕鬆時間擔任者就位/g,'確認地區聚光燈擔當（'+p.spotlight+'）就位').replace(/確認【幸福1\+1】體驗發表者就位/g,'確認【幸福1+1】體驗發表者（'+p.happiness+'）就位').replace(/確認【總結前輩】發表者就位/g,'確認【總結前輩】（'+e.rehearsalGuidance+'）就位');
  }
  return c.text;
 }
@@ -50,7 +50,7 @@ async function createPdf(kind,m,grids,fontBytes,PDFLib,fontkit,current){
  const subtitle=(kind==='program'?'正式總會：':'彩排：')+date+' '+info.time+'　'+info.venue;
  const note=kind==='rehearsal'?'時間由網站彩排時段起點（集合準備）依範本分鐘數推算；共 '+info.total+' 分鐘。':kind==='program'?'時間依正式場次推算；歡迎進場為正式開始前 30 分鐘。':'請於現場填寫計時與檢討建議。';
  const stamp='資料讀取：'+new Date(m.readAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
- const footer='未登錄的擔當者顯示待確認；幸福1+1人選尚待定稿。';
+ const footer='未登錄的擔當者顯示待確認；幸福1+1與體驗依12/03版一覽表及後續已儲存安排。';
  const glyphs=new Set(font.getCharacterSet());for(const char of title+subtitle+note+stamp+footer+cells.map(c=>c.text).join(''))if(char.codePointAt(0)>31&&!glyphs.has(char.codePointAt(0)))throw Error('字型尚未支援「'+char+'」，請聯絡管理幹部。');
  const rows=Array.from({length:grid.lastRow-grid.firstRow+1},(_,i)=>grid.firstRow+i),cache=new Map();let layout,size;
  const startSize=rehearsal?10.6:11.2,minSize=9.0;

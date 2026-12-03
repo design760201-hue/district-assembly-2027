@@ -11,12 +11,12 @@
     return {key: known[time][0], label: known[time][1]};
   }
   function model(schedule, current, latest, directory, duty, womenDuty, readAt) {
-    const staff = current.staff || {}, roster = directory?.districts?.[schedule.name] || {};
+    const staff = current.staff || {}, roster = root.AssemblyRoster?root.AssemblyRoster.get(schedule.name,directory):(directory?.districts?.[schedule.name] || {});
     const program = latest?.weekly?.program || [];
     // Respect the same precedence as the district overview, including a newer staff edit.
     const weeklyWins = latest && (latest.updatedAt || '') > (current.staffUpdatedAt || '');
     const programPerson = (role, index, ...keys) => {
-      const entry = program.find(v => v.role === role) || program[index];
+      const entry = program.find(v => v.role === role) || (!program[index]?.role?program[index]:null);
       if (weeklyWins && entry) return person(entry.person);
       return person(keys.map(k => staff[k]).find(v => clean(v)));
     };
@@ -32,10 +32,11 @@
       host: programPerson('司儀', 0, '程序司儀') === '待確認' ? person(unique([staff['司儀（男）'],staff['司儀（女）']])) : programPerson('司儀', 0, '程序司儀'),
       welcome: weeklyWins ? programPerson('致歡迎詞', 1, '地區部長', '致歡迎詞') : person(staff['致歡迎詞'] || unique([staff['地區部長'],staff['地區婦人部長']])),
       future: person(staff['未來部負責人']), gifts: person(staff['頒贈禮物引導']),
-      spotlight: person(staff['地區聚光燈負責人']), guidance: person(roster.guidance || staff['指導幹部']),
+      spotlight: programPerson('地區聚光燈',7,'地區聚光燈負責人'), guidance: person(roster.guidance || staff['指導幹部']),
       awarder: person(staff['頒獎前輩'] || staff['頒贈禮物前輩']),
       photo: person(staff['攝影人員']), farewell: programPerson('歡迎、歡送式', 5, '歡迎、歡送式'),
-      happiness: '待定稿（暫不帶入提報人選）'
+      chant: programPerson('題目三唱', 6, '唱導人員', '唱導者', '唱導'),
+      happiness: root.AssemblyRoster?root.AssemblyRoster.happiness(schedule.name,current,latest,programPerson('幸福1+1／體驗',3,'幸福1+1／體驗發表人')):'待定稿（暫不帶入提報人選）'
     };
     const columns = {9: 'control', 10: 'cue', 12: 'sound', 13: 'computer', 14: 'women', 15: 'soka', 16: 'general', 17: 'service', 18: 'beauty', 19: 'stage', 20: 'transport'};
     return {schedule: {...schedule}, slot: slot(schedule.time), people, columns, readAt: readAt || new Date().toISOString(), sourceDate: latest?.date || '', pending: Object.entries(people).filter(([,v]) => pending(v)).map(([k]) => k)};
@@ -46,7 +47,7 @@
     let text = cell.text;
     const p = m.people;
     if (cell.col === 6) {
-      const role = {11: p.host, 13: p.future, 15: p.welcome, 17: p.gifts, 21: p.spotlight, 22: p.happiness, 24: p.guidance, 28: p.photo, 30: p.farewell}[cell.row];
+      const role = {9: p.chant,26: p.chant,11: p.host, 13: p.future, 15: p.welcome, 17: p.gifts, 21: p.spotlight, 22: p.happiness, 24: p.guidance, 28: p.photo, 30: p.farewell}[cell.row];
       if (role) text = text.replace(/\s+V$/, '') + '\n' + role;
     }
     return text
@@ -55,7 +56,7 @@
       .replace(/地區聚光燈\(擔當者\)/g, '地區聚光燈（' + p.spotlight + '）')
       .replace(/地區壯婦部長/g, '致歡迎詞擔當（' + p.welcome + '）')
       .replace(/地區部長&地區婦人部長/g, '致歡迎詞擔當（' + p.welcome + '）')
-      .replace(/體驗擔當人員_+/g, '體驗擔當人員（待定稿）')
+      .replace(/體驗擔當人員_+/g, '體驗擔當人員（'+p.happiness+'）')
       .replace(/攝影人員準備/g, '攝影人員（' + p.photo + '）準備')
       .replace(/_+組/g, '待確認組').replace(/_+/g, '待確認')
       .replace(/[ \t]{2,}/g, ' ').trim();
@@ -87,7 +88,7 @@
     const subtitle = '正式：' + date + ' ' + m.schedule.time + ' 文化會堂　／　彩排：' + rehearse + ' ' + m.schedule.rehearsalTime + ' ' + m.schedule.venue;
     const stamp = new Date(m.readAt).toLocaleString('zh-TW', {timeZone: 'Asia/Taipei', hour12: false});
     const heading = '2027 ' + m.schedule.name + '地區友好總會｜正式沙推表・' + m.slot.label;
-    const footer = '姓名依網站已儲存分工與執勤表套入；待確認項目請於現場確認。幸福1+1人選待定稿。';
+    const footer = '姓名依網站已儲存分工與執勤表套入；待確認項目請於現場確認。幸福1+1與體驗依12/03版及後續已儲存安排。';
     for (const c of Array.from(texts.join('') + subtitle + heading + footer + stamp + '正面背面資料讀取第頁0123456789 / A3 橫式雙面短邊翻頁')) {
       if (c.codePointAt(0) > 31 && !glyphs.has(c.codePointAt(0))) throw Error('字型尚未支援姓名中的「' + c + '」，請聯絡管理幹部協助。');
     }
