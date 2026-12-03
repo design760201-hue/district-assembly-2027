@@ -14,21 +14,22 @@ function spec(kind,m,grid){
  return {kind,title:names[kind],date:formal?schedule.date:schedule.rehearsal,time:formal?schedule.time:schedule.rehearsalTime,venue:formal?'文化會堂':schedule.venue,times,total:cursor-first};
 }
 function extraPeople(current){const s=current?.staff||{};return {maleLead:person(s['地區男子部長']),chant:person(s['唱導人員']||s['唱導者']||s['唱導']),rehearsalGuidance:person(s['彩排總結幹部']||s['彩排指導幹部'])}}
+function giftTeam(p){return ['引導：'+p.gifts,p.giftMembers&&'服務人員：'+p.giftMembers,p.awarder&&p.awarder!=='待確認'&&'頒獎前輩：'+p.awarder].filter(Boolean).join('\n')}
 function cellText(kind,c,m,info,extra){
  const p=m.people,e={...(extra||extraPeople({})),...(p.chant?{chant:p.chant}:{})},r=c.row,col=c.col;
  if(kind==='program'){
-  const t=info.times[r-4];if(t){if(col===1)return r===4?'':String(r-4);if(col===4)return t.start;if(col===6)return t.end;if(col===7)return String(t.duration)+' 分';if(col===8)return ({4:p.computer,5:e.chant,6:p.host,7:p.future,8:p.welcome,9:'頒獎：'+p.awarder+'\n引導：'+p.gifts,10:p.sound,11:p.spotlight,12:p.happiness,13:p.guidance,14:e.chant,15:p.photo,16:p.farewell})[r]}
+  const t=info.times[r-4];if(t){if(col===1)return r===4?'':String(r-4);if(col===4)return t.start;if(col===6)return t.end;if(col===7)return String(t.duration)+' 分';if(col===8)return ({4:p.computer,5:e.chant,6:p.host,7:p.future,8:p.welcome,9:giftTeam(p),10:p.sound,11:p.spotlight,12:p.happiness,13:p.guidance,14:e.chant,15:p.photo,16:p.farewell})[r]}
  }
  if(kind==='review'){
   if(r>=6&&col===1)return String(r-5);
-  if(r>=6&&r<=13&&col===3)return ({6:p.future,7:p.happiness,8:p.welcome,9:p.gifts,10:p.sound,11:p.spotlight,12:p.host,13:e.rehearsalGuidance})[r];
+  if(r>=6&&r<=13&&col===3)return ({6:p.future,7:p.happiness,8:p.welcome,9:giftTeam(p),10:p.sound,11:p.spotlight,12:p.host,13:e.rehearsalGuidance})[r];
   if(r===3&&col===1)return c.text;
  }
  if(kind==='rehearsal'){
   if(r===3){if(col===9)return '擔當者';if(col===10)return '音效：'+p.sound;if(col===11)return '創價班：'+p.soka;if(col===12)return '催場：'+p.cue}
   const t=info.times[r-4];
   if(t){if(col===2)return t.start;if(col===4)return t.end;if(col===5)return String(t.duration);if(col===9){
-    const roles={4:'各工作組負責人（見表頭）',5:e.chant,6:e.maleLead,7:'未來部：'+p.future+'\n禮物引導：'+p.gifts+'\n聚光燈：'+p.spotlight+'\n'+p.happiness+'\n歡迎詞：'+p.welcome,8:e.chant,9:p.host,10:p.future,11:p.welcome,12:'頒獎：'+p.awarder+'\n引導：'+p.gifts,13:p.sound,14:p.spotlight,15:p.happiness,16:e.rehearsalGuidance,17:e.chant,18:'攝影：'+p.photo+'\n地區男子部長：'+e.maleLead+'\n說明預計要喊的口號和手勢'};
+    const roles={4:'各工作組負責人（見表頭）',5:e.chant,6:e.maleLead,7:'未來部：'+p.future+'\n禮物引導：'+p.gifts+'\n聚光燈：'+p.spotlight+'\n'+p.happiness+'\n歡迎詞：'+p.welcome,8:e.chant,9:p.host,10:p.future,11:p.welcome,12:giftTeam(p),13:p.sound,14:p.spotlight,15:p.happiness,16:e.rehearsalGuidance,17:e.chant,18:'攝影：'+p.photo+'\n地區男子部長：'+e.maleLead+'\n說明預計要喊的口號和手勢'};
     if(r!==19)return roles[r]||'待確認';
   }}
   if(r===20){if(col===5)return String(info.total);if(col===11)return '電腦操作：'+p.computer;if(col===12)return '道搬：'+p.stage}

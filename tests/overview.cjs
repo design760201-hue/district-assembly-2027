@@ -1,7 +1,9 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const src=fs.readFileSync('app.js','utf8'),ctx={structuredClone};vm.createContext(ctx);
 const constants=src.slice(src.indexOf('const WEEKLY_SESSIONS='),src.indexOf('let state='));
+vm.runInContext(src.slice(src.indexOf('function womenGiftAssignment('),src.indexOf('function programGuidancePerson(')),ctx);
 const helpers=src.slice(src.indexOf('function latestWeeklyMeeting('),src.indexOf('function withoutPanel('));
+vm.runInContext(src.slice(src.indexOf('function needsConfirmation('),src.indexOf('function reportRecordContent(')),ctx);
 vm.runInContext(constants+"const groups=['壯年部','婦人部','男子部','女子部','未來部','新朋友','教宣對象'];"+helpers,ctx);
 const record={kind:'weekly-v1',date:'2026-10-26',updatedAt:'2026-10-26T12:00:00Z',weekly:{work:vm.runInContext('WEEKLY_WORK.map(([department,role])=>({department,role,person:"協議人員"}))',ctx),program:Array.from({length:6},()=>({person:'程序人員'})),targets:[[10,20,30,40,50]]}};
 const original={meetings:[record],staff:{場控:'舊資料'},counts:{壯年部:{target:5,invited:2}}},before=JSON.stringify(original);
@@ -15,6 +17,7 @@ console.log('PASS: current overview inherits weekly data, manual updates take pr
 Object.assign(ctx,{summaryRecordId:null,esc:v=>String(v??''),completion:()=>({done:0,total:1,pct:0}),districtSupport:()=>'',timeline:()=>'',dateLabel:v=>v,reportRecordContent:()=>'',tasks:[['測試籌備項目']],selected:'光興'});
 vm.runInContext(src.slice(src.indexOf('function consolidatedSummary('),src.indexOf('function bindOperationalForms(')),ctx);
 const readOnly=ctx.consolidatedSummary({date:'2026-12-03',time:'19:50',rehearsal:'2026-11-21',rehearsalTime:'19:50',venue:'文化會堂',support:'坪林'},{...original,tasks:{}});
+assert(readOnly.includes('青年部 · 電腦播放'));const legacyRecord=structuredClone(record);legacyRecord.weekly.work=legacyRecord.weekly.work.slice(0,18);const pendingSummary=ctx.consolidatedSummary({date:'2026-12-03',time:'19:50',rehearsal:'2026-11-23',rehearsalTime:'19:50',venue:'講堂一',support:'坪林'},{...original,meetings:[legacyRecord],tasks:{}});assert(/青年部 · 電腦播放<\/th><td>.*?待確認/.test(pendingSummary));
 assert(!/<(?:form|input|textarea|select)\b/.test(readOnly));assert(!readOnly.includes('修改工作分工'));assert(!readOnly.includes('修改人數統計'));assert(!readOnly.includes('更新籌備進度'));assert(readOnly.includes('工作分工'));assert(readOnly.includes('人數統計'));assert(readOnly.includes('籌備進度'));
 ctx.overviewCurrentData=d=>d;ctx.weeklyMeeting=()=>'<form id="meeting-form"></form>';ctx.counts=()=>'<form id="counts-form"></form>';ctx.taskForm=()=>'<form id="tasks-form"></form>';
 vm.runInContext(src.slice(src.indexOf('function meeting(d)'),src.indexOf('function weeklyInput(')),ctx);

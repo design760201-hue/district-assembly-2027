@@ -21,6 +21,7 @@
       return person(keys.map(k => staff[k]).find(v => clean(v)));
     };
     const service = entries => (entries || []).find(v => v.district === schedule.name);
+    const giftService=service(womenDuty?.entries);
     const people = {
       control: person(staff['場控']), cue: person(staff['催場']), sound: person(staff['金城會音效']),
       computer: person(staff['電腦播放'] || staff['筆電音控']),
@@ -31,7 +32,7 @@
       stage: person(staff['場務負責人（壯）']), transport: person(staff['輸送負責人']),
       host: programPerson('司儀', 0, '程序司儀') === '待確認' ? person(unique([staff['司儀（男）'],staff['司儀（女）']])) : programPerson('司儀', 0, '程序司儀'),
       welcome: weeklyWins ? programPerson('致歡迎詞', 1, '地區部長', '致歡迎詞') : person(staff['致歡迎詞'] || unique([staff['地區部長'],staff['地區婦人部長']])),
-      future: person(staff['未來部負責人']), gifts: person(staff['頒贈禮物引導']),
+      future: person(staff['未來部負責人']), gifts: person(giftService?.leader || staff['頒贈禮物引導']), giftMembers: unique(giftService?.members || []),
       spotlight: programPerson('地區聚光燈',7,'地區聚光燈負責人'), guidance: person(roster.guidance || staff['指導幹部']),
       awarder: person(staff['頒獎前輩'] || staff['頒贈禮物前輩']),
       photo: person(staff['攝影人員']), farewell: programPerson('歡迎、歡送式', 5, '歡迎、歡送式'),
