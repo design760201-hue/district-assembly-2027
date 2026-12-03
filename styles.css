@@ -127,3 +127,6 @@ form input.needs-confirmation:focus,form textarea.needs-confirmation:focus,form 
 .download-status{min-height:28px;margin:12px 0 26px}.related-downloads .sandplay-download{margin-bottom:24px}.related-downloads .sandplay-download:last-child{margin-bottom:0}
 
 .program-delivery-check{display:flex;align-items:flex-start;gap:12px;font-size:18px;font-weight:700;margin:24px 0;cursor:pointer}.program-delivery-check input{width:24px;height:24px;flex:none;margin:0;accent-color:#a64b12}#program-delivery-warning{color:#a12b18;font-weight:700;line-height:1.6}
+
+/* Completed event cards remain readable, with an inactive district-entry button. */
+.district-card.ended-card{filter:grayscale(1);background:#f0f1f2;border-color:#cbd0d5;color:#616973}.district-card.ended-card .card-bottom button[data-open]:disabled{background:#d7dce0;border-color:#c1c7cd;color:#68717b;box-shadow:none;cursor:not-allowed;transform:none;opacity:1}.district-card.ended-card .card-bottom button[data-open]:disabled::after{animation:none;opacity:0}.district-card.ended-card .tag{background:#e0e3e6;color:#606974}
