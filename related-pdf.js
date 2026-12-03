@@ -50,7 +50,7 @@ async function createPdf(kind,m,grids,fontBytes,PDFLib,fontkit,current){
  const subtitle=(kind==='program'?'正式總會：':'彩排：')+date+' '+info.time+'　'+info.venue;
  const note=kind==='rehearsal'?'時間由網站彩排時段起點（集合準備）依範本分鐘數推算；共 '+info.total+' 分鐘。':kind==='program'?'時間依正式場次推算；歡迎進場為正式開始前 30 分鐘。':'請於現場填寫計時與檢討建議。';
  const stamp='資料讀取：'+new Date(m.readAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
- const footer='未登錄的擔當者顯示待確認；幸福1+1與體驗依12/03版一覽表及後續已儲存安排。';
+ const footer='未登錄的擔當者顯示待確認；幸福1+1/體驗依12/03版一覽表及後續已儲存安排。';
  const glyphs=new Set(font.getCharacterSet());for(const char of title+subtitle+note+stamp+footer+cells.map(c=>c.text).join(''))if(char.codePointAt(0)>31&&!glyphs.has(char.codePointAt(0)))throw Error('字型尚未支援「'+char+'」，請聯絡管理幹部。');
  const rows=Array.from({length:grid.lastRow-grid.firstRow+1},(_,i)=>grid.firstRow+i),cache=new Map();let layout,size;
  const startSize=rehearsal?10.6:11.2,minSize=9.0;

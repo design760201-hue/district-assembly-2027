@@ -88,7 +88,7 @@
     const subtitle = '正式：' + date + ' ' + m.schedule.time + ' 文化會堂　／　彩排：' + rehearse + ' ' + m.schedule.rehearsalTime + ' ' + m.schedule.venue;
     const stamp = new Date(m.readAt).toLocaleString('zh-TW', {timeZone: 'Asia/Taipei', hour12: false});
     const heading = '2027 ' + m.schedule.name + '地區友好總會｜正式沙推表・' + m.slot.label;
-    const footer = '姓名依網站已儲存分工與執勤表套入；待確認項目請於現場確認。幸福1+1與體驗依12/03版及後續已儲存安排。';
+    const footer = '姓名依網站已儲存分工與執勤表套入；待確認項目請於現場確認。幸福1+1/體驗依12/03版及後續已儲存安排。';
     for (const c of Array.from(texts.join('') + subtitle + heading + footer + stamp + '正面背面資料讀取第頁0123456789 / A3 橫式雙面短邊翻頁')) {
       if (c.codePointAt(0) > 31 && !glyphs.has(c.codePointAt(0))) throw Error('字型尚未支援姓名中的「' + c + '」，請聯絡管理幹部協助。');
     }
