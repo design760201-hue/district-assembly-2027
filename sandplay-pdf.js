@@ -35,7 +35,7 @@
       spotlight: programPerson('地區聚光燈',7,'地區聚光燈負責人'), guidance: person(roster.guidance || staff['指導幹部']),
       awarder: person(staff['頒獎前輩'] || staff['頒贈禮物前輩']),
       photo: person(staff['攝影人員']), farewell: programPerson('歡迎、歡送式', 5, '歡迎、歡送式'),
-      chant: programPerson('題目三唱', 6, '唱導人員', '唱導者', '唱導'),
+      chant: person(roster.guidance || staff['指導幹部']),
       happiness: root.AssemblyRoster?root.AssemblyRoster.happiness(schedule.name,current,latest,programPerson('幸福1+1／體驗',3,'幸福1+1／體驗發表人')):'待定稿（暫不帶入提報人選）'
     };
     const columns = {9: 'control', 10: 'cue', 12: 'sound', 13: 'computer', 14: 'women', 15: 'soka', 16: 'general', 17: 'service', 18: 'beauty', 19: 'stage', 20: 'transport'};
