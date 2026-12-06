@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const source=fs.readFileSync('app.js','utf8');
+const ctx={Date,dutyQuery:'紀育侃',dutyDistrict:'',dutyBranch:''};
+vm.createContext(ctx);vm.runInContext(source.slice(source.indexOf('const SCHEDULE='),source.indexOf('const KEY='))+source.slice(source.indexOf('function dutyScheduleEntry('),source.indexOf('function dutyName(')),ctx);
+const sample=['宜昌','坪林','樂業'].map(district=>({district,leader:'紀育侃',members:[],branch:'勤益'}));
+const at=s=>new Date(s).getTime();
+assert.equal(ctx.dutyFiltered(sample,at('2026-12-05T19:49:59+08:00')).length,3);
+assert.deepEqual(Array.from(ctx.dutyFiltered(sample,at('2026-12-05T19:50:00+08:00')).map(e=>e.district)),['坪林','樂業']);
+assert.deepEqual(Array.from(ctx.dutyFiltered(sample,at('2026-12-06T12:19:00+08:00')).map(e=>e.district)),['坪林','樂業']);
+assert.deepEqual(Array.from(ctx.dutyFiltered(sample,at('2026-12-12T09:30:00+08:00')).map(e=>e.district)),['樂業']);
+assert.equal(ctx.dutyFiltered(sample,at('2026-12-23T19:50:00+08:00')).length,0);
+ctx.dutyDistrict='宜昌';assert.equal(ctx.dutyFiltered(sample,at('2026-12-06T12:19:00+08:00')).length,0);
+let timeout,rendered=0;Object.assign(ctx,{page:'duty',activeDuty:()=>({entries:sample}),clearTimeout:()=>{},setTimeout:(fn,ms)=>{timeout={fn,ms};return 1},renderDutyResults:()=>{rendered++}});
+ctx.Date=class extends Date{static now(){return at('2026-12-12T09:29:59+08:00')}};
+vm.runInContext(source.slice(source.indexOf('let dutyExpiryTimer;'),source.indexOf('function renderDutyResults()')),ctx);ctx.scheduleDutyExpiry();assert.equal(timeout.ms,1010);timeout.fn();assert.equal(rendered,1);ctx.page='district';timeout.fn();assert.equal(rendered,1);
+console.log('PASS: formal start cutoff uses Taiwan time, preserves upcoming duties despite past rehearsal, applies to name/district filters, and refreshes open duty results at the next start without a network request.');
