@@ -130,3 +130,5 @@ form input.needs-confirmation:focus,form textarea.needs-confirmation:focus,form 
 
 /* Completed event cards remain readable, with an inactive district-entry button. */
 .district-card.ended-card{filter:grayscale(1);background:#f0f1f2;border-color:#cbd0d5;color:#616973}.district-card.ended-card .card-bottom button[data-open]:disabled{background:#d7dce0;border-color:#c1c7cd;color:#68717b;box-shadow:none;cursor:not-allowed;transform:none;opacity:1}.district-card.ended-card .card-bottom button[data-open]:disabled::after{animation:none;opacity:0}.district-card.ended-card .tag{background:#e0e3e6;color:#606974}
+
+.sandplay-excel-button{background:#217346;border-color:#185a35;margin-left:10px}.sandplay-excel-button:hover:not(:disabled){background:#185a35}@media(max-width:700px){.sandplay-excel-button{margin:12px 0 0}}
