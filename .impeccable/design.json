@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T12:25:58.263208+00:00",
+  "title": "Design System: 台中南區地區友好總會",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "displayName": "ink",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.05119 249.91)",
+          "oklch(26% 0.05119 249.91)",
+          "oklch(38% 0.05119 249.91)",
+          "oklch(49% 0.05119 249.91)",
+          "oklch(61% 0.05119 249.91)",
+          "oklch(72% 0.05119 249.91)",
+          "oklch(84% 0.05119 249.91)",
+          "oklch(95% 0.05119 249.91)"
+        ]
+      },
+      "muted": {
+        "displayName": "muted",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.04013 244.76)",
+          "oklch(26% 0.04013 244.76)",
+          "oklch(38% 0.04013 244.76)",
+          "oklch(49% 0.04013 244.76)",
+          "oklch(61% 0.04013 244.76)",
+          "oklch(72% 0.04013 244.76)",
+          "oklch(84% 0.04013 244.76)",
+          "oklch(95% 0.04013 244.76)"
+        ]
+      },
+      "blue": {
+        "displayName": "blue",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.09254 245.61)",
+          "oklch(26% 0.09254 245.61)",
+          "oklch(38% 0.09254 245.61)",
+          "oklch(49% 0.09254 245.61)",
+          "oklch(61% 0.09254 245.61)",
+          "oklch(72% 0.09254 245.61)",
+          "oklch(84% 0.09254 245.61)",
+          "oklch(95% 0.09254 245.61)"
+        ]
+      },
+      "pale": {
+        "displayName": "pale",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.01007 238.51)",
+          "oklch(26% 0.01007 238.51)",
+          "oklch(38% 0.01007 238.51)",
+          "oklch(49% 0.01007 238.51)",
+          "oklch(61% 0.01007 238.51)",
+          "oklch(72% 0.01007 238.51)",
+          "oklch(84% 0.01007 238.51)",
+          "oklch(95% 0.01007 238.51)"
+        ]
+      },
+      "paper": {
+        "displayName": "paper",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.00418 236.50)",
+          "oklch(26% 0.00418 236.50)",
+          "oklch(38% 0.00418 236.50)",
+          "oklch(49% 0.00418 236.50)",
+          "oklch(61% 0.00418 236.50)",
+          "oklch(72% 0.00418 236.50)",
+          "oklch(84% 0.00418 236.50)",
+          "oklch(95% 0.00418 236.50)"
+        ]
+      },
+      "line": {
+        "displayName": "line",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.01442 238.02)",
+          "oklch(26% 0.01442 238.02)",
+          "oklch(38% 0.01442 238.02)",
+          "oklch(49% 0.01442 238.02)",
+          "oklch(61% 0.01442 238.02)",
+          "oklch(72% 0.01442 238.02)",
+          "oklch(84% 0.01442 238.02)",
+          "oklch(95% 0.01442 238.02)"
+        ]
+      },
+      "navy": {
+        "displayName": "navy",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.05946 249.50)",
+          "oklch(26% 0.05946 249.50)",
+          "oklch(38% 0.05946 249.50)",
+          "oklch(49% 0.05946 249.50)",
+          "oklch(61% 0.05946 249.50)",
+          "oklch(72% 0.05946 249.50)",
+          "oklch(84% 0.05946 249.50)",
+          "oklch(95% 0.05946 249.50)"
+        ]
+      },
+      "cyan": {
+        "displayName": "cyan",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.10771 231.23)",
+          "oklch(26% 0.10771 231.23)",
+          "oklch(38% 0.10771 231.23)",
+          "oklch(49% 0.10771 231.23)",
+          "oklch(61% 0.10771 231.23)",
+          "oklch(72% 0.10771 231.23)",
+          "oklch(84% 0.10771 231.23)",
+          "oklch(95% 0.10771 231.23)"
+        ]
+      },
+      "white": {
+        "displayName": "white",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26% 0.00000 89.88)",
+          "oklch(38% 0.00000 89.88)",
+          "oklch(49% 0.00000 89.88)",
+          "oklch(61% 0.00000 89.88)",
+          "oklch(72% 0.00000 89.88)",
+          "oklch(84% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "rose": {
+        "displayName": "rose",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.14246 356.00)",
+          "oklch(26% 0.14246 356.00)",
+          "oklch(38% 0.14246 356.00)",
+          "oklch(49% 0.14246 356.00)",
+          "oklch(61% 0.14246 356.00)",
+          "oklch(72% 0.14246 356.00)",
+          "oklch(84% 0.14246 356.00)",
+          "oklch(95% 0.14246 356.00)"
+        ]
+      },
+      "rose-action": {
+        "displayName": "rose-action",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.16018 356.09)",
+          "oklch(26% 0.16018 356.09)",
+          "oklch(38% 0.16018 356.09)",
+          "oklch(49% 0.16018 356.09)",
+          "oklch(61% 0.16018 356.09)",
+          "oklch(72% 0.16018 356.09)",
+          "oklch(84% 0.16018 356.09)",
+          "oklch(95% 0.16018 356.09)"
+        ]
+      },
+      "rose-pale": {
+        "displayName": "rose-pale",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.01792 351.14)",
+          "oklch(26% 0.01792 351.14)",
+          "oklch(38% 0.01792 351.14)",
+          "oklch(49% 0.01792 351.14)",
+          "oklch(61% 0.01792 351.14)",
+          "oklch(72% 0.01792 351.14)",
+          "oklch(84% 0.01792 351.14)",
+          "oklch(95% 0.01792 351.14)"
+        ]
+      },
+      "orange": {
+        "displayName": "orange",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.13400 42.88)",
+          "oklch(26% 0.13400 42.88)",
+          "oklch(38% 0.13400 42.88)",
+          "oklch(49% 0.13400 42.88)",
+          "oklch(61% 0.13400 42.88)",
+          "oklch(72% 0.13400 42.88)",
+          "oklch(84% 0.13400 42.88)",
+          "oklch(95% 0.13400 42.88)"
+        ]
+      },
+      "formal-orange": {
+        "displayName": "formal-orange",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.14354 45.50)",
+          "oklch(26% 0.14354 45.50)",
+          "oklch(38% 0.14354 45.50)",
+          "oklch(49% 0.14354 45.50)",
+          "oklch(61% 0.14354 45.50)",
+          "oklch(72% 0.14354 45.50)",
+          "oklch(84% 0.14354 45.50)",
+          "oklch(95% 0.14354 45.50)"
+        ]
+      },
+      "formal-disabled": {
+        "displayName": "formal-disabled",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.05565 57.22)",
+          "oklch(26% 0.05565 57.22)",
+          "oklch(38% 0.05565 57.22)",
+          "oklch(49% 0.05565 57.22)",
+          "oklch(61% 0.05565 57.22)",
+          "oklch(72% 0.05565 57.22)",
+          "oklch(84% 0.05565 57.22)",
+          "oklch(95% 0.05565 57.22)"
+        ]
+      },
+      "formal-border": {
+        "displayName": "formal-border",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.13423 43.34)",
+          "oklch(26% 0.13423 43.34)",
+          "oklch(38% 0.13423 43.34)",
+          "oklch(49% 0.13423 43.34)",
+          "oklch(61% 0.13423 43.34)",
+          "oklch(72% 0.13423 43.34)",
+          "oklch(84% 0.13423 43.34)",
+          "oklch(95% 0.13423 43.34)"
+        ]
+      },
+      "excel": {
+        "displayName": "excel",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.10627 154.93)",
+          "oklch(26% 0.10627 154.93)",
+          "oklch(38% 0.10627 154.93)",
+          "oklch(49% 0.10627 154.93)",
+          "oklch(61% 0.10627 154.93)",
+          "oklch(72% 0.10627 154.93)",
+          "oklch(84% 0.10627 154.93)",
+          "oklch(95% 0.10627 154.93)"
+        ]
+      },
+      "excel-deep": {
+        "displayName": "excel-deep",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.09016 154.45)",
+          "oklch(26% 0.09016 154.45)",
+          "oklch(38% 0.09016 154.45)",
+          "oklch(49% 0.09016 154.45)",
+          "oklch(61% 0.09016 154.45)",
+          "oklch(72% 0.09016 154.45)",
+          "oklch(84% 0.09016 154.45)",
+          "oklch(95% 0.09016 154.45)"
+        ]
+      },
+      "gold": {
+        "displayName": "gold",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.10772 75.10)",
+          "oklch(26% 0.10772 75.10)",
+          "oklch(38% 0.10772 75.10)",
+          "oklch(49% 0.10772 75.10)",
+          "oklch(61% 0.10772 75.10)",
+          "oklch(72% 0.10772 75.10)",
+          "oklch(84% 0.10772 75.10)",
+          "oklch(95% 0.10772 75.10)"
+        ]
+      },
+      "green": {
+        "displayName": "green",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.08795 169.72)",
+          "oklch(26% 0.08795 169.72)",
+          "oklch(38% 0.08795 169.72)",
+          "oklch(49% 0.08795 169.72)",
+          "oklch(61% 0.08795 169.72)",
+          "oklch(72% 0.08795 169.72)",
+          "oklch(84% 0.08795 169.72)",
+          "oklch(95% 0.08795 169.72)"
+        ]
+      },
+      "red": {
+        "displayName": "red",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.14367 24.97)",
+          "oklch(26% 0.14367 24.97)",
+          "oklch(38% 0.14367 24.97)",
+          "oklch(49% 0.14367 24.97)",
+          "oklch(61% 0.14367 24.97)",
+          "oklch(72% 0.14367 24.97)",
+          "oklch(84% 0.14367 24.97)",
+          "oklch(95% 0.14367 24.97)"
+        ]
+      },
+      "confirmation-bg": {
+        "displayName": "confirmation-bg",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.04001 88.20)",
+          "oklch(26% 0.04001 88.20)",
+          "oklch(38% 0.04001 88.20)",
+          "oklch(49% 0.04001 88.20)",
+          "oklch(61% 0.04001 88.20)",
+          "oklch(72% 0.04001 88.20)",
+          "oklch(84% 0.04001 88.20)",
+          "oklch(95% 0.04001 88.20)"
+        ]
+      },
+      "confirmation-ink": {
+        "displayName": "confirmation-ink",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.09751 65.25)",
+          "oklch(26% 0.09751 65.25)",
+          "oklch(38% 0.09751 65.25)",
+          "oklch(49% 0.09751 65.25)",
+          "oklch(61% 0.09751 65.25)",
+          "oklch(72% 0.09751 65.25)",
+          "oklch(84% 0.09751 65.25)",
+          "oklch(95% 0.09751 65.25)"
+        ]
+      },
+      "confirmation-line": {
+        "displayName": "confirmation-line",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.12981 81.14)",
+          "oklch(26% 0.12981 81.14)",
+          "oklch(38% 0.12981 81.14)",
+          "oklch(49% 0.12981 81.14)",
+          "oklch(61% 0.12981 81.14)",
+          "oklch(72% 0.12981 81.14)",
+          "oklch(84% 0.12981 81.14)",
+          "oklch(95% 0.12981 81.14)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "頁標題",
+        "purpose": "各功能頁主標題；響應式與首頁差異見 DESIGN.md。"
+      },
+      "body": {
+        "displayName": "正文",
+        "purpose": "中文操作與工作資料。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "formal-download",
+        "value": "0 3px 7px #77340524",
+        "purpose": "相關下載頁四種文件的下載按鈕"
+      },
+      {
+        "name": "toast",
+        "value": "0 8px 35px #12253633",
+        "purpose": "暫時狀態通知。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "attention",
+        "value": "control-attention-glow 1.5s ease-out 3",
+        "purpose": "既有觀察器可見比例 .5 啟動；離開可見範圍暫停；減少動態效果停用。"
+      },
+      {
+        "name": "download-transition",
+        "value": "background .18s ease, transform .18s ease",
+        "purpose": "下載按鈕狀態變化；減少動態效果停用。"
+      },
+      {
+        "name": "event-arrow",
+        "value": "transform .18s",
+        "purpose": "首頁工作區連結 hover 箭頭位移 3px；減少動態效果停用。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "form-mobile",
+        "value": "700px"
+      },
+      {
+        "name": "portal-mobile",
+        "value": "760px"
+      },
+      {
+        "name": "district-single",
+        "value": "1000px"
+      },
+      {
+        "name": "portal-compact",
+        "value": "1150px"
+      },
+      {
+        "name": "wide",
+        "value": "1500px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "相關下載按鈕",
+      "kind": "button",
+      "refersTo": "formal-download",
+      "description": "相關下載頁的四種文件共用既有按鈕樣式，各自產生獨立 PDF；開啟分頁不自動下載。",
+      "html": "<button class=\"ds-formal-download\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5\"/></svg><span>下載地區正式沙推表</span></button>",
+      "css": ".ds-formal-download{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 24px;background:#ad4b10;border:2px solid #963b08;border-radius:6px;color:#fff;font-family:-apple-system,BlinkMacSystemFont,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;font-size:18px;font-weight:700;box-shadow:0 3px 7px #77340524;transition:background .18s ease,transform .18s ease;cursor:pointer}.ds-formal-download:hover:not(:disabled){background:#943907}.ds-formal-download:focus-visible{outline:3px solid #cf9b49;outline-offset:3px}.ds-formal-download:active:not(:disabled){transform:translateY(1px)}.ds-formal-download:disabled{color:#fff;background:#85644c;border-color:#85644c;cursor:wait}.ds-formal-download svg{width:24px;height:24px;flex:none}@media(max-width:700px){.ds-formal-download{width:100%;padding:14px 12px;font-size:17px}}@media(prefers-reduced-motion:reduce){.ds-formal-download{transition:none}.ds-formal-download:active:not(:disabled){transform:none}}"
+    },
+    {
+      "name": "主要按鈕",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "一般工作操作，文字描述明確動作。",
+      "html": "<button class=\"ds-button-primary\">儲存資料</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;border:1px solid #d8e2e9;border-radius:6px;font:15px/1.65 -apple-system,BlinkMacSystemFont,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;text-decoration:none;cursor:pointer;background:#245c88;color:#fff;border-color:#245c88;}.ds-button-primary:focus-visible{outline:3px solid #cf9b49;outline-offset:3px}.ds-button-primary:disabled{background:#e3e7ea;color:#65717b;border-color:#cbd2d8;cursor:not-allowed}"
+    },
+    {
+      "name": "次要按鈕",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "一般工作操作，文字描述明確動作。",
+      "html": "<button class=\"ds-button-secondary\">儲存資料</button>",
+      "css": ".ds-button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;border:1px solid #d8e2e9;border-radius:6px;font:15px/1.65 -apple-system,BlinkMacSystemFont,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;text-decoration:none;cursor:pointer;background:#fff;color:#182f46;}.ds-button-secondary:focus-visible{outline:3px solid #cf9b49;outline-offset:3px}.ds-button-secondary:disabled{background:#e3e7ea;color:#65717b;border-color:#cbd2d8;cursor:not-allowed}"
+    },
+    {
+      "name": "Excel 下載",
+      "kind": "button",
+      "refersTo": "excel-download",
+      "description": "相關下載中的可編輯試算表。",
+      "html": "<button class=\"ds-excel\">下載 Excel 沙推表</button>",
+      "css": ".ds-excel{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;border:1px solid #d8e2e9;border-radius:6px;font:15px/1.65 -apple-system,BlinkMacSystemFont,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;text-decoration:none;cursor:pointer;min-height:58px;padding:14px 24px;font-size:18px;font-weight:700;background:#217346;border:2px solid #185a35;color:#fff;box-shadow:0 3px 7px #77340524;transition:background .18s ease,transform .18s ease}.ds-excel:hover:not(:disabled){background:#185a35}.ds-excel:focus-visible{outline:3px solid #cf9b49;outline-offset:3px}.ds-excel:active:not(:disabled){transform:translateY(1px)}@media(prefers-reduced-motion:reduce){.ds-excel{transition:none}.ds-excel:active:not(:disabled){transform:none}}"
+    },
+    {
+      "name": "姓名欄位",
+      "kind": "input",
+      "description": "標籤在上，白底欄位與清楚焦點。",
+      "html": "<label class=\"ds-field\"><span>搜尋姓名</span><input type=\"search\" placeholder=\"輸入完整或部分姓名\"></label>",
+      "css": ".ds-field{display:block;color:#182f46;font:15px/1.65 -apple-system,BlinkMacSystemFont,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif}.ds-field span{display:block;margin-bottom:6px;font-size:14px;font-weight:600}.ds-field input{display:block;width:100%;min-height:56px;padding:10px 12px;border:1px solid #cbd5df;border-radius:5px;background:#fff;color:#182f46;font:18px/1.65 -apple-system,BlinkMacSystemFont,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif}.ds-field input:focus{outline:2px solid #245c88;outline-offset:1px}"
+    },
+    {
+      "name": "主導覽連結",
+      "kind": "nav",
+      "description": "深藍側欄中的實際連結；目前頁面淡青底。",
+      "html": "<nav class=\"ds-nav\" aria-label=\"主要功能\"><a href=\"#\" aria-current=\"page\">地區工作區</a><a href=\"#\">快速檢索投入使命</a></nav>",
+      "css": ".ds-nav{display:grid;gap:6px;padding:20px;background:#17334e;font:16px/1.5 -apple-system,BlinkMacSystemFont,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif}.ds-nav a{display:flex;align-items:center;min-height:54px;padding:12px 10px;border-radius:6px;color:#e0edf4;text-decoration:none}.ds-nav a:hover{background:#274863;color:#fff}.ds-nav a[aria-current]{background:#e8f7fc;color:#10384d;font-weight:700}.ds-nav a:focus-visible{outline:3px solid #9bdcfa;outline-offset:3px}"
+    },
+    {
+      "name": "工作面板",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "白色面板用細線界定，無靜態陰影。",
+      "html": "<section class=\"ds-panel\"><h2>運營紀錄</h2><p>查看與填寫本地區的工作紀錄。</p></section>",
+      "css": ".ds-panel{background:#fff;border:1px solid #d8e2e9;border-radius:9px;padding:24px;color:#182f46;font:15px/1.65 -apple-system,BlinkMacSystemFont,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif}.ds-panel h2{font-size:22px;line-height:1.4;margin:0 0 15px}.ds-panel p{margin:8px 0}"
+    },
+    {
+      "name": "待確認狀態",
+      "kind": "chip",
+      "description": "狀態文字和底色一起表達資料待確認。",
+      "html": "<span class=\"ds-confirmation\">待確認</span>",
+      "css": ".ds-confirmation{display:inline-block;padding:2px 7px;border:1px solid #d6a33e;border-radius:4px;background:#fff3d6;color:#754400;font:700 12px/1.5 -apple-system,BlinkMacSystemFont,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;white-space:nowrap}"
+    },
+    {
+      "name": "返回地區",
+      "kind": "button",
+      "description": "地區頁標題前的返回控制，至少 44px 觸控高度。",
+      "html": "<button class=\"ds-back\">← 返回所有地區</button>",
+      "css": ".ds-back{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1px solid #b6c9d7;border-radius:5px;background:#fff;color:#245c88;font:600 15px/1.5 -apple-system,BlinkMacSystemFont,\"Noto Sans TC\",\"PingFang TC\",\"Microsoft JhengHei\",sans-serif;cursor:pointer}.ds-back:hover{background:#e8f2f7;border-color:#245c88}.ds-back:focus-visible{outline:3px solid #cf9b49;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "overview": "本檔記錄已出貨的全站多頁介面，取代原本僅限相關下載的紀錄。依使用者指定的南區男子部網站方向，保留總會 Banner、深藍導覽、青色識別線與白色工作面板，以清楚的中文標題及大操作入口服務桌面與手機使用者；不是另創品牌世界。\n\n這是以程式實作與既有工作流程為依據的操作介面，沒有核准的視覺合成稿。首頁與各路由的內容策略記於 [多頁入口 brief](.impeccable/surfaces/index-html.md)；產品與資料約束見 PRODUCT.md。四張完成截圖與最終 ship 判定位於 `.impeccable/review/`。\n",
+    "keyCharacteristics": [
+      "深藍框架、淺藍灰底、白色有邊線工作面板。",
+      "女子部粉色、相關下載暖橘、Excel 綠色，顏色對應服務或檔案操作。",
+      "中文操作文字優先，圖示輔助辨識，手機有展開選單與固定快捷列。"
+    ],
+    "rules": [
+      {
+        "name": "Service Color",
+        "body": "玫瑰色和暖橘色維持女子部與下載的對應，不擴大為全站主色。",
+        "section": "colors"
+      },
+      {
+        "name": "Explicit Action",
+        "body": "開啟頁面或重新整理只載入介面與資料；寄送和文件產生必須由使用者明確操作觸發。文件細節與直接連結生命週期見 [下載功能 brief](.impeccable/surfaces/formal-sandplay.md)。",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do 保留使用者提供的總會 Banner 與台中南區／2027 年度識別。",
+      "Do 延續深藍框架、白色工作面板與服務色對應。",
+      "Do 在手機保留兩欄地區導覽、清楚選單、底部快捷列及內容安全空間。",
+      "Do 保留可見鍵盤焦點、文字狀態與減少動態效果處理。",
+      "Do 保留明確下載操作、產生後直接連結及原有表單保護。"
+    ],
+    "donts": [
+      "Don't 將下載暖橘色或女子部粉色擴大為全站主色。",
+      "Don't 為所有面板加上浮動陰影或持續光暈。",
+      "Don't 在導覽、重整或背景同步時自動寄送或產生下載。",
+      "Don't 把首頁的內容組成當成每個工作頁的固定版型。"
+    ]
+  }
+}

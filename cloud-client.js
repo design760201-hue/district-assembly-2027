@@ -29,7 +29,7 @@ async function cloudLoad(silent=false){
     cloudConnected=true;cloudError='';
     if(preserve){if(firstConnection){bindCloud();bindSubmissionReview()}else{const label=document.querySelector('.topbar .local');if(label)label.textContent='Google 雲端自動上傳'}return}
     dirty=false;
-    if(['duty','women-duty'].includes(page)&&$('#duty-results'))renderDutyResults();else render();
+    if(['duty','women-duty'].includes(page)&&$('#duty-results')){renderDutyResults();bindCloud();openDutyReminderLink()}else render();
   }catch(e){
     cloudError=e.message;
     if(!silent&&!cloudPreserveInput()){cloudConnected=false;render()}

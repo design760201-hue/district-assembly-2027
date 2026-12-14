@@ -1,6 +1,6 @@
 from pathlib import Path
 p=Path(__file__).parent
-version='20261214-pages1'
+version='20261214-pages2'
 js='\n'.join((p/name).read_text() for name in ['assembly-roster.js','cloud-client.js','sandplay-pdf.js','related-pdf.js','sandplay-excel.js','sandplay-download.js','navigation.js','app.js'])+'\ninitializeCloud();'
 (p/'application.js').write_text(js)
 icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{path}"/></svg>'
