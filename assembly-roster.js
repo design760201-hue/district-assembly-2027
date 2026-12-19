@@ -5,5 +5,9 @@ const districts={"光興":{"guidance":"圈副總合長蔡清標","happiness":"�
 function get(name,directory){const source=directory?.districts?.[name]||{},fixed=districts[name];return fixed?{...source,...fixed,guidance:source.guidance||fixed.guidance,confirmedSource:'12/03版'}:source}
 function display(name){const r=districts[name];if(!r)return '';return [...new Set([r.happiness,r.experience].filter(Boolean))].join('、')}
 function happiness(name,current,latest,fallback){if(!districts[name])return fallback||'待確認';const edited=[current?.staffUpdatedAt,latest?.updatedAt].filter(Boolean).sort().at(-1)||'';return edited>appliedAt?(fallback||'待確認'):display(name)||'待確認'}
-root.AssemblyRoster={get,display,happiness,appliedAt,districts};
+// Scope the correction to welcome-speaker fields; other ranks and names are unchanged.
+function welcomeTitle(value){return String(value??'').replace(/地區\s*壯\s*(?:[、／/＆&暨及與和]\s*)?婦(?:人)?\s*部長/g,'地區部長／地區婦人部長').replace(/地區\s*壯年部長/g,'地區部長')}
+function welcomeRow(row){return row?.role==='致歡迎詞'?{...row,person:welcomeTitle(row.person),notes:welcomeTitle(row.notes)}:row}
+function welcomeStaff(staff){const out={...staff};for(const key of ['致歡迎詞','地區部長','地區婦人部長'])if(typeof out[key]==='string')out[key]=welcomeTitle(out[key]);return out}
+root.AssemblyRoster={get,display,happiness,appliedAt,districts,welcomeTitle,welcomeRow,welcomeStaff};
 })(typeof window==='undefined'?globalThis:window);

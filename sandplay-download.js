@@ -11,7 +11,8 @@ function sandplayDownloadIds(kind){const base=kind==='formal'?'sandplay':kind;re
 function sandplayDownloadKey(name,kind){return JSON.stringify([name,kind])}
 function sandplayDownloadPage(s) {
  const slot=AssemblySandplay.slot(s.time);
- return '<div class="related-downloads" aria-label="相關下載">'+RELATED_DOWNLOADS.map(({kind,title,format})=>{
+ const proofread=s.date+'T'+s.time>='2026-12-19T19:50'?'<p class="notice" role="note">司儀稿校稿提醒：致歡迎詞的職稱為「地區部長、地區婦人部長」，請依本場實際擔當者核對；喀哩及後續場次請特別留意。</p>':'';
+ return proofread+'<div class="related-downloads" aria-label="相關下載">'+RELATED_DOWNLOADS.map(({kind,title,format})=>{
   const excel=['formal','rehearsal'].includes(kind),excelKind=kind+'-excel',excelIds=sandplayDownloadIds(excelKind),excelReady=sandplayLastDownloads.get(sandplayDownloadKey(s.name,excelKind));
   const ids=sandplayDownloadIds(kind),ready=sandplayLastDownloads.get(sandplayDownloadKey(s.name,kind)),isRehearsal=['rehearsal','review'].includes(kind);
   const description=kind==='formal'?`${s.name}地區的${slot.label}沙推表，依已儲存的人員安排自動套入。`:kind==='rehearsal'?'依本地區彩排時間、場地及各組負責人，產生獨立的彩排沙推表。':kind==='program'?'依本地區正式總會場次，帶入程序時間及擔當者。下載前須勾選同意，將 PDF 傳送給區男子部企劃長。':'帶入本地區彩排資料與程序擔當者，保留計時及建議空格供現場填寫。';

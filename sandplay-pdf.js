@@ -40,6 +40,7 @@
       happiness: root.AssemblyRoster?root.AssemblyRoster.happiness(schedule.name,current,latest,programPerson('幸福1+1／體驗',3,'幸福1+1／體驗發表人')):'待定稿（暫不帶入提報人選）'
     };
     const columns = {9: 'control', 10: 'cue', 12: 'sound', 13: 'computer', 14: 'women', 15: 'soka', 16: 'general', 17: 'service', 18: 'beauty', 19: 'stage', 20: 'transport'};
+    if(root.AssemblyRoster?.welcomeTitle)people.welcome=root.AssemblyRoster.welcomeTitle(people.welcome);
     return {schedule: {...schedule}, slot: slot(schedule.time), people, columns, readAt: readAt || new Date().toISOString(), sourceDate: latest?.date || '', pending: Object.entries(people).filter(([,v]) => pending(v)).map(([k]) => k)};
   }
   function cellText(cell, m) {
@@ -55,7 +56,7 @@
       .replace(/指導前輩\(職稱[+＋]姓名\)/g, '指導前輩（' + p.guidance + '）')
       .replace(/前輩\(職稱[+＋]姓名\)/g, '前輩（' + p.awarder + '）')
       .replace(/地區聚光燈\(擔當者\)/g, '地區聚光燈（' + p.spotlight + '）')
-      .replace(/地區壯婦部長/g, '致歡迎詞擔當（' + p.welcome + '）')
+      .replace(/地區壯婦部長|地區部長／地區婦人部長/g, '致歡迎詞擔當（' + p.welcome + '）')
       .replace(/地區部長&地區婦人部長/g, '致歡迎詞擔當（' + p.welcome + '）')
       .replace(/體驗擔當人員_+/g, '體驗擔當人員（'+p.happiness+'）')
       .replace(/攝影人員準備/g, '攝影人員（' + p.photo + '）準備')
