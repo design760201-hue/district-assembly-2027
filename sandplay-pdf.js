@@ -22,7 +22,10 @@
     };
     const service = entries => (entries || []).find(v => v.district === schedule.name);
     const giftService=service(womenDuty?.entries);
+    const montage = clean(staff['地區活動剪影']);
+    const playback = person(staff['筆電音控'] || staff['電腦播放']);
     const people = {
+      montageTeam: montage ? '剪影製作：' + montage + '\nPPT 播放：' + playback : '',
       control: person(staff['場控']), cue: person(staff['催場']), sound: person(staff['金城會音效']),
       computer: person(staff['電腦播放'] || staff['筆電音控']),
       women: person(service(womenDuty?.entries)?.leader || staff['頒贈禮物引導']),
@@ -49,7 +52,7 @@
     let text = cell.text;
     const p = m.people;
     if (cell.col === 6) {
-      const role = {9: p.chant,26: p.chant,11: p.host, 13: p.future, 15: p.welcome, 17: p.gifts, 21: p.spotlight, 22: p.happiness, 24: p.guidance, 28: p.photo, 30: p.farewell}[cell.row];
+      const role = {8: p.montageTeam, 9: p.chant,26: p.chant,11: p.host, 13: p.future, 15: p.welcome, 17: p.gifts, 21: p.spotlight, 22: p.happiness, 24: p.guidance, 28: p.photo, 30: p.farewell}[cell.row];
       if (role) text = text.replace(/\s+V$/, '') + '\n' + role;
     }
     return text
